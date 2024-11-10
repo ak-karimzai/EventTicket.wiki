@@ -1,0 +1,1 @@
+[Tech task](https://github.com/ak-karimzai/EventTicket/wiki/Technical-Task)
