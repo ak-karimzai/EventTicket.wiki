@@ -27,7 +27,67 @@
 
 ### Архитектура Базы Данных
 
-![erdiagram](https://github.com/user-attachments/assets/7ea20a73-d7ec-4a7b-a692-3a20f7ce4ce6)
+![erdiagram](https://github.com/user-attachments/assets/4391d7ca-3e2d-44a7-9505-0d9118173082)
+
+```sql
+Table users {
+  id bigint [pk]
+  name text [not null]
+  email text [not null]
+  phone_number text
+  username text [not null]
+  password text [not null]
+  role text [not null]
+  joined_at timestamp [not null]
+}
+
+Table categories {
+  id bigint [pk]
+  title text [not null]
+  created_by bigint [not null, ref: - users.id]
+  created_date timestamp [not null, default: `now()`]
+  last_modified_by bigint [not null, ref: - users.id]
+  last_modified_date timestamp [not null, default: `now()`]
+}
+
+Table events {
+  id bigint [pk]
+  title text [not null]
+  artist text
+  data timestamp [not null]
+  description text
+  category_id bigint [not null, ref: > categories.id]  
+  created_by bigint [not null, ref: - users.id]
+  created_date timestamp [not null, default: `now()`]
+  last_modified_by bigint [not null, ref: - users.id]
+  last_modified_date timestamp [not null, default: `now()`]
+}
+
+Table tickets {
+  id bigint [pk]
+  title text [not null]
+  description text
+  price float8 [not null]
+  event_id bigint [not null, ref: > events.id]
+    created_by bigint [not null, ref: - users.id]
+  created_date timestamp [not null, default: `now()`]
+  last_modified_by bigint [not null, ref: - users.id]
+  last_modified_date timestamp [not null, default: `now()`]
+}
+
+Table orders {
+  id bigint [pk]
+  user_id bigint [not null, ref: > users.id]
+  order_placed timestamp [not null]
+  order_paid bool [not null]
+}
+
+Table order_items {
+  id bigint [pk]
+  order_id bigint [not null, ref: > orders.id]
+  ticket_id bigint [not null, ref: > tickets.id]
+}
+```
 
 ### Разработчик
 ---
