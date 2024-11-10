@@ -31,7 +31,7 @@
 
 ### Разработчик
 ---
-Каримзай Ахмад Халид
-Телеграм: AkKarimzai
-Github: ak-karimzai
-LinkedIn: ak-karimzai
+* Каримзай Ахмад Халид
+* Телеграм: AkKarimzai
+* Github: ak-karimzai
+* LinkedIn: ak-karimzai
