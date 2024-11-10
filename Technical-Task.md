@@ -27,7 +27,7 @@
 
 ### Архитектура Базы Данных
 
-![erdiagram](https://github.com/user-attachments/assets/9d56877a-1fe4-471e-ae66-7190f9200474)
+![erdiagram](https://github.com/user-attachments/assets/7ea20a73-d7ec-4a7b-a692-3a20f7ce4ce6)
 
 ### Разработчик
 ---
